@@ -440,7 +440,7 @@ body.creator-pro {
 .music-feature .pill { padding: 9px 18px; font-size: 0.86rem; }
 
 /* ---- MORE CARDS ---- */
-.more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.more-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .more-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; display: flex; gap: 16px; align-items: flex-start; transition: transform .15s, border-color .15s; }
 .more-card:hover { transform: translateY(-4px); border-color: var(--accent); }
 .more-card .ic { font-size: 1.7rem; line-height: 1; }
