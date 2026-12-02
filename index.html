@@ -42,7 +42,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=4" />
-  <link rel="stylesheet" href="portfolio.css?v=4" />
+  <link rel="stylesheet" href="portfolio.css?v=5" />
 </head>
 <body class="creator-pro fan-home">
 <nav class="nav" aria-label="Main navigation">
@@ -51,7 +51,7 @@
 <div class="fan-nav-links">
 <a href="#releases">Music</a>
 <a href="#features">Screen work</a>
-<a href="#brands">Bookings</a>
+<a href="#brands">Brand collabs</a>
 </div>
 </div>
 </nav>
@@ -171,8 +171,8 @@
 <section class="cpro-section" id="brands">
 <div class="booking-panel">
 <div class="booking-info">
-<h2>Brand bookings</h2>
-<p>Bookings are handled by Contractors Artists.</p>
+<h2>Brand collaborations</h2>
+<p>Get in touch for paid content collaborations and brand campaigns.</p>
 <ul class="partner-row" aria-label="Selected brand partners">
 <li>Roman’s Pizza</li>
 <li>Edgars</li>
@@ -184,7 +184,7 @@
 <div class="booking-links">
 <a class="btn-lg btn-outline" href="assets/Ally-Damon-Media-Kit.pdf" download>Download media kit</a>
 <a class="btn-lg btn-outline" href="https://webfluential.com/theallydamon" target="_blank" rel="noopener">Webfluential profile</a>
-<a href="https://contractors.org.za/" data-agency-email>Email the agency</a>
+
 </div>
 </div>
 <div class="booking-enquiry">
@@ -211,9 +211,9 @@
 <textarea name="campaign" rows="3" placeholder="Tell me a bit about the brand and what you have in mind"></textarea>
 </label>
 <div class="kit-error" id="brandsContactError" role="alert" hidden></div>
-<button type="submit" class="btn-lg btn-grad kit-submit" disabled>Open email draft</button>
+<button type="submit" class="btn-lg btn-grad kit-submit" disabled>Send enquiry</button>
 </form>
-<p class="kit-sub" id="brandsContactSuccess" role="status" hidden>Send the draft from your email app to complete the enquiry.</p>
+<p class="kit-sub" id="brandsContactSuccess" role="status" hidden>Enquiry submitted. Delivery could not be independently confirmed.</p>
 </div>
 </div>
 </section>
@@ -221,12 +221,12 @@
 <footer class="footer">
 <div class="cpro-wrap"><p>© <span id="yr"></span> Ally Damon</p></div>
 </footer>
-<script src="forms.js?v=3"></script>
+<script src="forms.js?v=5"></script>
 <script>
 document.getElementById("yr").textContent = new Date().getFullYear();
-initAgencyEnquiry({
+initContactForm({
   formId: "brandsContactForm", errorId: "brandsContactError", statusId: "brandsContactSuccess",
-  subject: "Ally Damon brand booking", brandLabel: "brand"
+  type: "creator", brandLabel: "brand"
 });
 </script>
 </body>
