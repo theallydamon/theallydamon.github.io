@@ -117,3 +117,6 @@
 @media (max-width: 380px) {
   .fan-home .music-feature { grid-template-columns: minmax(0, 78px) minmax(0, 1fr); gap: 10px; }
 }
+
+.booking-links .btn-outline { border-color: #ff5661; color: #ff8990; background: rgba(255,64,64,.09); }
+.booking-links .btn-outline:hover { background: rgba(255,64,64,.22); }
