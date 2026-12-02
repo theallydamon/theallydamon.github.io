@@ -1,44 +1,65 @@
-// Assemble the agency's address when a visitor opens an email draft.
-function agencyEmailDraft(subject, body = "") {
-  const recipient = ["tarryn", "contractors.org.za"].join("@");
-  return "mailto:" + recipient + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-}
+/* Shared contact form and email helpers for the creator and SMM pages.
+   The Apps Script endpoint returns an opaque response to browsers, so a
+   completed request can't confirm delivery. Network failures are reported. */
+const CONTACT_ENDPOINT = "https://script.google.com/macros/s/AKfycbyHK0iLFi-CPVd0xA6vY0Kz7T_hVb4gDAhZ3D92K_8kSHAp43xIKTbl6aYPEuUZ6bAJ/exec";
 
-function initAgencyEnquiry({ formId, errorId, statusId, subject, brandLabel }) {
-  for (const link of document.querySelectorAll("[data-agency-email]")) {
-    link.addEventListener("click", function (event) {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      window.location.href = agencyEmailDraft(subject);
-    });
-  }
+function initContactForm(opts) {
+  const form = document.getElementById(opts.formId);
+  if (!form) return;
+  const errorBox = document.getElementById(opts.errorId);
+  const wrap = document.getElementById(opts.wrapId);
+  const success = document.getElementById(opts.successId);
 
-  const form = document.getElementById(formId);
-  const error = document.getElementById(errorId);
-  const status = document.getElementById(statusId);
-  const submit = form.querySelector('button[type="submit"]');
+  const submitButton = form.querySelector('button[type="submit"]');
+  let submitting = false;
+  submitButton.disabled = false;
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    error.hidden = true;
-    status.hidden = true;
-    const details = new FormData(form);
-    if (details.get("company_website").trim()) return;
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    if (submitting) return;
+    if (errorBox) errorBox.hidden = true;
 
-    const name = details.get("name").trim();
-    const brand = details.get("brand").trim();
-    const email = details.get("email").trim();
-    const brief = details.get("campaign").trim();
-    if (!name || !brand || !form.elements.email.validity.valid) {
-      error.textContent = "Enter your name, " + brandLabel + " and a valid email address.";
-      error.hidden = false;
+    /* Honeypot: hidden from people, bots tend to fill it in. If it has a
+       value, treat the submission as spam and silently drop it. */
+    if (form.company_website && form.company_website.value.trim() !== "") return;
+
+    const name = form.name.value.trim();
+    const brand = form.brand.value.trim();
+    const email = form.email.value.trim();
+    const message = form.campaign ? form.campaign.value.trim() : "";
+
+    if (!name || !brand || !email) {
+      if (errorBox) { errorBox.textContent = "Please fill in your name, " + opts.brandLabel + " and email."; errorBox.hidden = false; }
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (errorBox) { errorBox.textContent = "That email doesn't look right, please check it."; errorBox.hidden = false; }
       return;
     }
 
-    const body = ["Name: " + name, "Brand or business: " + brand, "Reply email: " + email, "", brief].join("\r\n");
-    window.location.href = agencyEmailDraft(subject, body);
-    status.hidden = false;
-  });
+    const data = { type: opts.type, name: name, brand: brand, email: email, campaign: message, company_website: "" };
 
-  submit.disabled = false;
+    submitting = true;
+    if (submitButton) submitButton.disabled = true;
+
+    try {
+      await fetch(CONTACT_ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(data)
+      });
+      form.reset();
+      if (success) success.hidden = false;
+    } catch {
+      if (errorBox) {
+        errorBox.textContent = "Couldn’t submit your enquiry. Please try again.";
+        errorBox.hidden = false;
+      }
+    } finally {
+      submitting = false;
+      if (submitButton) submitButton.disabled = false;
+    }
+  });
 }
+
