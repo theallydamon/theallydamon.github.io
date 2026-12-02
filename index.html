@@ -213,7 +213,7 @@
 <div class="kit-error" id="brandsContactError" role="alert" hidden></div>
 <button type="submit" class="btn-lg btn-grad kit-submit" disabled>Send enquiry</button>
 </form>
-<p class="kit-sub" id="brandsContactSuccess" role="status" hidden>Enquiry submitted. Delivery could not be independently confirmed.</p>
+<p class="kit-sub" id="brandsContactSuccess" role="status" hidden>We sent your enquiry request, but couldn’t confirm delivery.</p>
 </div>
 </div>
 </section>
@@ -225,7 +225,7 @@
 <script>
 document.getElementById("yr").textContent = new Date().getFullYear();
 initContactForm({
-  formId: "brandsContactForm", errorId: "brandsContactError", statusId: "brandsContactSuccess",
+  formId: "brandsContactForm", errorId: "brandsContactError", successId: "brandsContactSuccess",
   type: "creator", brandLabel: "brand"
 });
 </script>
