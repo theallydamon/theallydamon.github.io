@@ -241,8 +241,8 @@
         <div class="smm-cta">
           <div class="smm-cta-text">
             <h2>Let's grow your socials.</h2>
-            <p>Tell Ally about your brand and what you want to grow, and he’ll get back to you directly.</p>
-            <form id="smmContactForm" class="contact-inline" novalidate>
+            <p>Tell Contractors Artists about your brand and what you want to grow. <a href="https://contractors.org.za/" data-agency-email>Email the agency</a>.</p>
+            <form id="smmContactForm" class="contact-inline" method="post" novalidate>
               <!-- Honeypot: hidden from people, bots tend to fill it. If it has a
                    value we treat the submission as spam and silently ignore it. -->
               <div class="kit-hp" aria-hidden="true">
@@ -267,13 +267,9 @@
                 <textarea name="campaign" rows="3" placeholder="Tell me a bit about your brand and what you need"></textarea>
               </label>
               <div class="kit-error" id="smmContactError" role="alert" hidden></div>
-              <button type="submit" class="btn-lg btn-red kit-submit">Send enquiry</button>
+              <button type="submit" class="btn-lg btn-red kit-submit" disabled>Open email draft</button>
             </form>
-            <div class="kit-success" id="smmContactSuccess" role="status" hidden>
-              <div class="kit-check">✓</div>
-              <h3>Enquiry submitted</h3>
-              <p class="kit-sub">Delivery can’t be confirmed here. Please allow time for a reply.</p>
-            </div>
+            <p class="kit-sub" id="smmContactSuccess" role="status" hidden>Send the draft from your email app to complete the enquiry.</p>
           </div>
           <img src="assets/smm-hero.jpg" alt="Ally Damon at work" />
         </div>
@@ -286,13 +282,12 @@
       <p>© <span id="yr"></span> Ally Damon SMM · <a href="#contact">contact</a> · <a href="creator.html">← Back to creator page</a></p>
     </div>
   </footer>
-  <script src="forms.js?v=2"></script>
+  <script src="forms.js?v=3"></script>
   <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
-    initContactForm({
-      formId: 'smmContactForm', errorId: 'smmContactError',
-      wrapId: 'smmContactForm', successId: 'smmContactSuccess',
-      type: 'smm_enquiry', brandLabel: 'business'
+    initAgencyEnquiry({
+      formId: 'smmContactForm', errorId: 'smmContactError', statusId: 'smmContactSuccess',
+      subject: 'Ally Damon social media enquiry', brandLabel: 'business'
     });
     (function () {
       var toggle = document.querySelector('.nav-toggle');

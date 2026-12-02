@@ -106,3 +106,9 @@
 @media (max-width: 560px) {
   .campaign-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.cpro-cta .agency-enquiry-note {
+  margin: 0 0 16px;
+  text-align: center;
+}
+.cpro-audience .stat-cards { display: grid; }
