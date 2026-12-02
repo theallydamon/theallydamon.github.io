@@ -1,114 +1,106 @@
-/* Creator portfolio */
-.selected-work {
-  margin: 42px auto 32px;
-  max-width: 920px;
-  text-align: left;
-}
-.selected-work > h3 {
-  margin-bottom: 16px;
-  font: 700 clamp(1.35rem, 2.5vw, 1.8rem) "Space Grotesk", Inter, sans-serif;
-}
-.partner-row {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-  list-style: none;
-}
-.partner-row li {
-  display: grid;
-  place-items: center;
-  min-height: 56px;
-  padding: 8px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg-soft);
-  text-align: center;
-  font-weight: 700;
-  font-size: .9rem;
-  line-height: 1.25;
-}
-.campaign-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 20px;
-}
-.campaign-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: clamp(16px, 3vw, 24px);
-  border: 1px solid var(--border);
-  border-top: 2px solid var(--campaign-color);
-  border-radius: 15px;
-  background: var(--bg-soft);
-}
-.campaign-pizza { --campaign-color: #ff7474; }
-.campaign-fashion { --campaign-color: #dd9d68; }
-.campaign-beauty { --campaign-color: #ee839d; }
-.campaign-promo { --campaign-color: #9eacfb; }
-.campaign-meta {
+/* Fan-facing homepage */
+.fan-home .nav .wrap {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 6px 12px;
-  margin-bottom: 12px;
-  color: var(--muted);
-  font-size: .85rem;
+  gap: 6px 18px;
 }
-.campaign-meta span:first-child {
-  color: var(--campaign-color);
-  font-weight: 700;
-}
-.campaign-card h3 {
-  font: 700 clamp(1.13rem, 2.2vw, 1.5rem)/1.15 "Space Grotesk", Inter, sans-serif;
-}
-.cpro-cta .campaign-card p {
-  max-width: none;
-  margin: 10px 0 0;
-  font-size: .97rem;
-}
-.cpro-cta .campaign-card .campaign-result {
-  color: var(--text);
-  font-weight: 750;
-}
-.campaign-result span {
-  color: var(--muted);
-  font-weight: 550;
-}
-.campaign-links {
+.fan-nav-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px 16px;
-  margin-top: auto;
-  padding-top: 14px;
+  gap: 6px 18px;
 }
-.campaign-links a {
+.fan-nav-links a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--text);
+  color: var(--muted);
   font-size: .9rem;
-  font-weight: 700;
+  font-weight: 650;
+}
+.fan-nav-links a:hover { color: var(--text); }
+.fan-home :is(header[id], section[id], #find) { scroll-margin-top: 88px; }
+.fan-home .cpro-hero { padding: clamp(32px, 6vw, 72px) 0; }
+.fan-home .cpro-hero-inner {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(30px, 7vw, 90px);
+}
+.fan-home .cpro-hero h1 { margin-top: 0; }
+.fan-home .cpro-portrait img { height: auto; aspect-ratio: 5 / 4; display: block; }
+.fan-home .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 25px; }
+.fan-home .social-card { min-height: 55px; padding: 9px 11px; gap: 9px; }
+.fan-home .social-card .thumb.lg { width: 32px; height: 32px; flex: 0 0 32px; }
+.fan-home .social-card .sc-name { font-size: .92rem; }
+.fan-home .cpro-section { padding: clamp(35px, 5vw, 58px) 0; }
+.fan-home .cpro-head { margin-bottom: 20px; }
+.fan-home .music-release-list, .fan-home .feature-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.fan-home .feature-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fan-home .music-feature {
+  grid-template-columns: minmax(0, 112px) minmax(0, 1fr);
+  gap: 16px;
+  padding: 17px;
+  border-radius: 18px;
+}
+.fan-home .music-feature .cover {
+  aspect-ratio: 1;
+  height: auto;
+  object-fit: cover;
+  border-radius: 11px;
+}
+.fan-home .music-feature h3 { font-size: clamp(1.25rem, 2.45vw, 1.75rem); margin: 0 0 8px; }
+.fan-home .music-feature .eyebrow { margin-bottom: 5px; }
+.fan-home .music-feature .pills { gap: 5px; justify-content: flex-start; }
+.fan-home .music-feature .pill { padding: 6px 9px; font-size: .82rem; }
+.talent-link { margin-top: 18px; }
+.talent-link a, .booking-links > a:not(.btn-lg) {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.campaign-links a:hover { color: var(--campaign-color); }
-.campaign-links a:focus-visible { outline: 2px solid var(--campaign-color); outline-offset: 3px; }
-.cpro-cta .campaign-note {
-  max-width: none;
-  margin: 12px 0 0;
-  font-size: .85rem;
+.booking-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(22px, 5vw, 60px);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: clamp(16px, 3vw, 34px);
 }
+.booking-info h2 {
+  font: 700 clamp(1.4rem, 3vw, 1.9rem) "Space Grotesk", Inter, sans-serif;
+  margin-bottom: 6px;
+}
+.booking-info p, .booking-enquiry .kit-sub { color: var(--muted); }
+.partner-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 17px 0;
+  list-style: none;
+}
+.partner-row li {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--text);
+  font-size: .89rem;
+  font-weight: 650;
+}
+.booking-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.booking-links .btn-lg { padding: 9px 14px; font-size: .9rem; min-height: 44px; }
+.booking-enquiry .kit-sub { margin-top: 10px; }
 @media (max-width: 800px) {
-  .partner-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fan-home .cpro-hero-inner { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .fan-home .cpro-portrait { width: min(100%, 430px); }
+  .fan-home .cpro-portrait img { aspect-ratio: 16 / 10; }
+  .fan-home .music-release-list, .booking-panel { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 560px) {
-  .campaign-grid { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 640px) {
+  .fan-home .feature-grid { grid-template-columns: minmax(0, 1fr); }
 }
-
-.cpro-cta .agency-enquiry-note {
-  margin: 0 0 16px;
-  text-align: center;
+@media (max-width: 380px) {
+  .fan-home .music-feature { grid-template-columns: minmax(0, 78px) minmax(0, 1fr); gap: 10px; }
 }
-.cpro-audience .stat-cards { display: grid; }
