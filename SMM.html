@@ -266,25 +266,27 @@
                 <span>What are you looking for? <em>(optional)</em></span>
                 <textarea name="campaign" rows="3" placeholder="Tell me a bit about your brand and what you need"></textarea>
               </label>
-              <div class="kit-error" id="smmContactError" hidden></div>
+              <div class="kit-error" id="smmContactError" role="alert" hidden></div>
               <button type="submit" class="btn-lg btn-red kit-submit">Send enquiry</button>
             </form>
-            <div class="kit-success" id="smmContactSuccess" hidden>
+            <div class="kit-success" id="smmContactSuccess" role="status" hidden>
               <div class="kit-check">✓</div>
-              <h3>Message sent</h3>
-              <p class="kit-sub">Thanks, Ally will get back to you soon.</p>
+              <h3>Enquiry submitted</h3>
+              <p class="kit-sub">Delivery can’t be confirmed here. Please allow time for a reply.</p>
             </div>
           </div>
           <img src="assets/smm-hero.jpg" alt="Ally Damon at work" />
         </div>
       </div>
     </section>
-<footer class="footer">
+  </main>
+
+  <footer class="footer">
     <div class="wrap">
       <p>© <span id="yr"></span> Ally Damon SMM · <a href="#contact">contact</a> · <a href="creator.html">← Back to creator page</a></p>
     </div>
   </footer>
-  <script src="forms.js"></script>
+  <script src="forms.js?v=2"></script>
   <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
     initContactForm({
