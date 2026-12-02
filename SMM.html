@@ -241,7 +241,7 @@
         <div class="smm-cta">
           <div class="smm-cta-text">
             <h2>Let's grow your socials.</h2>
-            <p>Tell Contractors Artists about your brand and what you want to grow. <a href="https://contractors.org.za/" data-agency-email>Email the agency</a>.</p>
+            <p>Tell me about your brand and what you want to grow.</p>
             <form id="smmContactForm" class="contact-inline" method="post" novalidate>
               <!-- Honeypot: hidden from people, bots tend to fill it. If it has a
                    value we treat the submission as spam and silently ignore it. -->
@@ -267,9 +267,9 @@
                 <textarea name="campaign" rows="3" placeholder="Tell me a bit about your brand and what you need"></textarea>
               </label>
               <div class="kit-error" id="smmContactError" role="alert" hidden></div>
-              <button type="submit" class="btn-lg btn-red kit-submit" disabled>Open email draft</button>
+              <button type="submit" class="btn-lg btn-red kit-submit" disabled>Send enquiry</button>
             </form>
-            <p class="kit-sub" id="smmContactSuccess" role="status" hidden>Send the draft from your email app to complete the enquiry.</p>
+            <p class="kit-sub" id="smmContactSuccess" role="status" hidden>Enquiry submitted. Delivery could not be independently confirmed.</p>
           </div>
           <img src="assets/smm-hero.jpg" alt="Ally Damon at work" />
         </div>
@@ -282,12 +282,12 @@
       <p>© <span id="yr"></span> Ally Damon SMM · <a href="#contact">contact</a> · <a href="./">← Back to Ally Damon</a></p>
     </div>
   </footer>
-  <script src="forms.js?v=3"></script>
+  <script src="forms.js?v=5"></script>
   <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
-    initAgencyEnquiry({
+    initContactForm({
       formId: 'smmContactForm', errorId: 'smmContactError', statusId: 'smmContactSuccess',
-      subject: 'Ally Damon social media enquiry', brandLabel: 'business'
+      type: 'smm', brandLabel: 'business'
     });
     (function () {
       var toggle = document.querySelector('.nav-toggle');
