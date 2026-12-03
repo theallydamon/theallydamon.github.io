@@ -1,13 +1,10 @@
-/* Shared contact form and email helpers for the creator and SMM pages.
-   The Apps Script endpoint returns an opaque response to browsers, so a
-   completed request can't confirm delivery. Network failures are reported. */
+/* Shared enquiry form for the creator and SMM pages. */
 const CONTACT_ENDPOINT = "https://script.google.com/macros/s/AKfycbyHK0iLFi-CPVd0xA6vY0Kz7T_hVb4gDAhZ3D92K_8kSHAp43xIKTbl6aYPEuUZ6bAJ/exec";
 
 function initContactForm(opts) {
   const form = document.getElementById(opts.formId);
   if (!form) return;
   const errorBox = document.getElementById(opts.errorId);
-  const wrap = document.getElementById(opts.wrapId);
   const success = document.getElementById(opts.successId);
 
   const submitButton = form.querySelector('button[type="submit"]');
@@ -18,15 +15,16 @@ function initContactForm(opts) {
     e.preventDefault();
     if (submitting) return;
     if (errorBox) errorBox.hidden = true;
+    if (success) success.hidden = true;
 
     /* Honeypot: hidden from people, bots tend to fill it in. If it has a
        value, treat the submission as spam and silently drop it. */
-    if (form.company_website && form.company_website.value.trim() !== "") return;
+    if (form.elements.company_website && form.elements.company_website.value.trim() !== "") return;
 
-    const name = form.name.value.trim();
-    const brand = form.brand.value.trim();
-    const email = form.email.value.trim();
-    const message = form.campaign ? form.campaign.value.trim() : "";
+    const name = form.elements.name.value.trim();
+    const brand = form.elements.brand.value.trim();
+    const email = form.elements.email.value.trim();
+    const message = form.elements.campaign ? form.elements.campaign.value.trim() : "";
 
     if (!name || !brand || !email) {
       if (errorBox) { errorBox.textContent = "Please fill in your name, " + opts.brandLabel + " and email."; errorBox.hidden = false; }
@@ -43,12 +41,15 @@ function initContactForm(opts) {
     if (submitButton) submitButton.disabled = true;
 
     try {
-      await fetch(CONTACT_ENDPOINT, {
+      const response = await fetch(CONTACT_ENDPOINT, {
         method: "POST",
-        mode: "no-cors",
+        credentials: "omit",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(data)
       });
+      if (!response.ok) throw new Error("Enquiry request failed");
+      const result = await response.json();
+      if (result.ok !== true) throw new Error("Enquiry was not saved");
       form.reset();
       if (success) success.hidden = false;
     } catch {
