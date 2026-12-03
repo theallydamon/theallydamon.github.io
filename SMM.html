@@ -269,7 +269,7 @@
               <div class="kit-error" id="smmContactError" role="alert" hidden></div>
               <button type="submit" class="btn-lg btn-red kit-submit" disabled>Send enquiry</button>
             </form>
-            <p class="kit-sub" id="smmContactSuccess" role="status" hidden>Enquiry submitted. Delivery could not be independently confirmed.</p>
+            <p class="kit-sub" id="smmContactSuccess" role="status" hidden>Thanks, your enquiry has been received.</p>
           </div>
           <img src="assets/smm-hero.jpg" alt="Ally Damon at work" />
         </div>
@@ -282,11 +282,11 @@
       <p>© <span id="yr"></span> Ally Damon SMM · <a href="#contact">contact</a> · <a href="./">← Back to Ally Damon</a></p>
     </div>
   </footer>
-  <script src="forms.js?v=5"></script>
+  <script src="forms.js?v=6"></script>
   <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
     initContactForm({
-      formId: 'smmContactForm', errorId: 'smmContactError', statusId: 'smmContactSuccess',
+      formId: 'smmContactForm', errorId: 'smmContactError', successId: 'smmContactSuccess',
       type: 'smm', brandLabel: 'business'
     });
     (function () {
