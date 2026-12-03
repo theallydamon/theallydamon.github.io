@@ -182,7 +182,7 @@
 <li>Taptap Send</li>
 </ul>
 <div class="booking-links">
-<a class="btn-lg btn-outline" href="assets/Ally-Damon-Media-Kit.pdf" download>Download media kit</a>
+<a class="btn-lg btn-outline" id="mediaKitRequest" href="#brandEnquiryName">Request media kit</a>
 <a class="btn-lg btn-outline" href="https://webfluential.com/theallydamon" target="_blank" rel="noopener">Webfluential profile</a>
 
 </div>
@@ -196,7 +196,7 @@
 </div>
 <label class="kit-field">
 <span>Name <i>*</i></span>
-<input type="text" name="name" autocomplete="name" required />
+<input type="text" id="brandEnquiryName" name="name" autocomplete="name" required />
 </label>
 <label class="kit-field">
 <span>Brand / Business <i>*</i></span>
@@ -224,6 +224,10 @@
 <script src="forms.js?v=6"></script>
 <script>
 document.getElementById("yr").textContent = new Date().getFullYear();
+document.getElementById("mediaKitRequest").addEventListener("click", () => {
+  const campaign = document.getElementById("brandsContactForm").elements.namedItem("campaign");
+  if (!campaign.value.trim()) campaign.value = "I’d like to request your media kit.";
+});
 initContactForm({
   formId: "brandsContactForm", errorId: "brandsContactError", successId: "brandsContactSuccess",
   type: "creator", brandLabel: "brand"
